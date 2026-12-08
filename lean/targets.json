@@ -24,6 +24,30 @@
           "value": "这 15 个极小签名给出完整判据，确定四个构造块大小任意时，哪些两层阈值图的距离矩阵至少有两个正特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "Run lengths of 1, equality at any listed signature, and arbitrarily large coordinates are included. Zero eigenvalues are excluded by strict positivity.",
+        "correspondence": {
+          "conclusion": "D has at least two strictly positive eigenvalues precisely when its signature dominates at least one of the fifteen listed generators.",
+          "correspondence": "The sigma vertex type represents every creation block. The max block index determines adjacency, matching the source construction. The final block ensures connectedness. The real symmetric distance matrix has one eigenvalue for each vertex index including multiplicities. Strict positivity at two distinct indices is the source inertia condition. The Lean list and coordinatewise relation give precisely the printed upward-closure criterion.",
+          "definitions": "Equation (1.1) fixes the positive run lengths. The graph is built by alternating isolated and dominating runs. D contains shortest-path distances and i₊ counts strictly positive eigenvalues with multiplicity.",
+          "hypotheses": "All four entries are arbitrary positive integers; the creation sequence has two levels and hence ends in a nonempty dominating block.",
+          "reviewer": "site-review-r57AE_sDC7d1JjJjPFZIyj9iWZ6K_edUfOnjQg6ZCLs",
+          "scope": "The entire two-level statement, with all positive sizes and no bound. The antichain yields the h=2 minimality answer to Problem 8.2.",
+          "source_statement": "arXiv:2612.02794v1, §8, printed and PDF p. 19, Conjecture 8.3 and the h=2 case of Problem 8.2."
+        },
+        "dependencies": "Fixed arXiv v1 paper, equation (1.1) and §8. Mathlib SimpleGraph.Metric and Analysis.Matrix.Spectrum. The formal result cites the fixed TrureTuring theorem.",
+        "domains": "Four arbitrary positive natural run lengths, finite simple connected threshold graph, real symmetric shortest-path distance matrix.",
+        "evidence": {
+          "audit_sha256": "8d677dbe72f912522903459c871263fd285898ca977711dffa6da207b45c0669",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6026f00d174bfa79bb89d0194af22e12510e2fa1d019c53da4aee27c01360696"
+        },
+        "nonvacuity": "The smallest signature (1,1,1,1) gives a valid antiregular graph. Every listed signature gives a graph shown to qualify in the source.",
+        "preparer": "site-publication-4f561c85ef1d2eac441cd61c647a7ce585b563f8",
+        "reviewer": "site-review-r57AE_sDC7d1JjJjPFZIyj9iWZ6K_edUfOnjQg6ZCLs",
+        "source_sha256": "b491223b8975240cb7b9f1acfb2f041e557eb57a90fe425b994e5bb1693dd840",
+        "target_digest": "a141cc5960fc829e5f46ce899db10811d57bbc034f0449708e0bdf83245e4a56"
+      },
       "source": {
         "authors": [
           "Dionatan R. Schmidt",
@@ -35,7 +59,7 @@
         "revision": "4f561c85ef1d2eac441cd61c647a7ce585b563f8",
         "sha256": "b491223b8975240cb7b9f1acfb2f041e557eb57a90fe425b994e5bb1693dd840"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a141cc5960fc829e5f46ce899db10811d57bbc034f0449708e0bdf83245e4a56"
     }
   }
