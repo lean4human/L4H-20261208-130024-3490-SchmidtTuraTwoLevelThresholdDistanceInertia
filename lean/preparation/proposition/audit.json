@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each coordinate can be 1, including the antiregular signature (1,1,1,1).",
+      "clause": "positive-signature",
+      "conclusion": "The equivalence applies to every such signature.",
+      "definitions": "The signature in (1.1) has exactly two isolated/dominating run pairs, in the order t₁,s₁,t₂,s₂. Lean takes a,b,c,d in this order.",
+      "dependencies": "Original paper §1, equation (1.1), and §8, p. 19.",
+      "hypotheses": "Every run size is positive. There is no upper bound on any coordinate.",
+      "nonvacuity": "For every positive quadruple the four vertex blocks exist.",
+      "quantifiers": "All four run sizes range independently over the positive integers.",
+      "scope_and_credit": "Schmidt and Tura formulate Conjecture 8.3 for two levels. The h=2 case of Problem 8.2 uses the same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton blocks have no internal edges. Distinct vertices in the initial isolated block are connected via the final dominating block.",
+      "clause": "creation-graph",
+      "conclusion": "The finite simple graph realizes the creation sequence, with a universal vertex in its last block and hence connectedness.",
+      "definitions": "The vertex type is a sigma of Fin i-sized blocks indexed by Fin 4. The later creation block has index 1 or 3 exactly when it is dominating. Distinct vertices in a dominating block form a clique, and those in an isolated block are independent.",
+      "dependencies": "Equation (1.1), introductory definition of a threshold graph, and the distance discussion in §1.2.",
+      "hypotheses": "The fourth block has positive size, and the first vertex is in the isolated first block.",
+      "nonvacuity": "For each positive d, the vertex ⟨3,⟨0,hd⟩⟩ joins every other vertex.",
+      "quantifiers": "The adjacency rule applies to every pair of vertices of the four-block graph.",
+      "scope_and_credit": "The construction is the one used by Schmidt and Tura for the source conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries are zero. Distinct adjacent vertices have distance one and all other distinct vertices have distance two via the universal vertex.",
+      "clause": "distance-matrix",
+      "conclusion": "The target matrix is D as defined in the introduction of the paper.",
+      "definitions": "SimpleGraph.dist is shortest-path distance. Connectedness gives finite graph distances and symmetry produces a real Hermitian matrix.",
+      "dependencies": "Paper §1, §1.2; Mathlib SimpleGraph.dist and Matrix.IsHermitian.",
+      "hypotheses": "The graph is connected because d>0; all sizes are finite natural numbers.",
+      "nonvacuity": "There are at least four vertices, so the graph and distance matrix exist.",
+      "quantifiers": "Every pair of vertices contributes one real-valued matrix entry.",
+      "scope_and_credit": "The source uses the ordinary graph distance matrix throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated positive eigenvalues count through distinct indices, and zero eigenvalues do not satisfy the strict inequalities.",
+      "clause": "two-positive",
+      "conclusion": "This is exactly the condition i₊(D)≥2, including multiplicities.",
+      "definitions": "Mathlib Matrix.IsHermitian.eigenvalues enumerates the eigenvalues indexed by the matrix index type. Its roots_charpoly_eq_eigenvalues lemma identifies the indexed family with the characteristic root multiset.",
+      "dependencies": "Paper §1 inertia definition, Conjecture 8.3, Mathlib.Analysis.Matrix.Spectrum.",
+      "hypotheses": "D is a finite symmetric real matrix. Both selected eigenvalues are strictly positive.",
+      "nonvacuity": "The source establishes that each of the fifteen listed signatures qualifies.",
+      "quantifiers": "Two distinct indices of the full eigenvalue family exist.",
+      "scope_and_credit": "Schmidt and Tura use positive inertia counted with multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All 15 generators are positive and the 210 ordered distinct pairs are incomparable in coordinatewise order.",
+      "clause": "listed-signatures",
+      "conclusion": "The right-hand side uses every source tuple and exactly those tuples.",
+      "definitions": "The list records the tuples in the order t₁,s₁,t₂,s₂. All 15 were checked entry by entry against the arXiv v1 PDF text.",
+      "dependencies": "arXiv:2612.02794v1, p. 19, displayed list in Conjecture 8.3.",
+      "hypotheses": "Coordinate order and integer entries are preserved.",
+      "nonvacuity": "For instance (1,1,1,9) and (9,1,1,1) are distinct qualifying source signatures.",
+      "quantifiers": "The same fifteen explicit positive quadruples occur in the paper, publication and Lean target.",
+      "scope_and_credit": "The original authors found these fifteen minimal signatures in their bounded computation through 22 per coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at a listed tuple is included. All coordinates may grow without bound.",
+      "clause": "biconditional",
+      "conclusion": "The equivalence states both sufficiency and necessity for arbitrary positive signatures. Because the list is an antichain, its upward closure has exactly these minimal elements, also giving Problem 8.2 at h=2.",
+      "definitions": "schmidtTuraSignatureLE compares each coordinate of its first argument with the corresponding coordinate of its second using ≤.",
+      "dependencies": "Conjecture 8.3 and Problem 8.2 in §8; fixed TrureTuring theorem SchmidtTura.two_positive_iff_listed at 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+      "hypotheses": "No coordinate is bounded above. The witness belongs to the exact fifteen-element list.",
+      "nonvacuity": "The tuple (1,1,1,9) dominates itself. The all-one tuple dominates none of the listed signatures.",
+      "quantifiers": "For every positive quadruple, there is a listed witness exactly when its graph has at least two positive distance eigenvalues.",
+      "scope_and_credit": "Schmidt and Tura establish sufficiency in arXiv v1 and conjecture the unrestricted equivalence. The pinned TrureTuring theorem supplies the full solution. The separate h=3, h=4 subquestions and Problem 8.4 have their own entries.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6026f00d174bfa79bb89d0194af22e12510e2fa1d019c53da4aee27c01360696",
+  "repository": "lean4human/L4H-20261208-130024-3490-SchmidtTuraTwoLevelThresholdDistanceInertia",
+  "reviewer_operation": "site-review-r57AE_sDC7d1JjJjPFZIyj9iWZ6K_edUfOnjQg6ZCLs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, the bilingual publication request and actual Target.lean all give the same unrestricted conjecture as the fixed original paper on p. 19. The source authors, first publication date, definition (1.1), graph distance and eigenvalue multiplicity are preserved. Positive run lengths encode the exact two-level connected threshold graph class. The list of fifteen generators matches the paper entrywise, and the target uses an existential coordinatewise comparison with the correct inequality direction. The Lean biconditional includes both directions. Since the fifteen generators are positive and pairwise incomparable, their upward closure has exactly these minimal generators, giving the h=2 part of Problem 8.2. The authors prove the sufficiency direction and report a bounded search, while the fixed subsequent TrureTuring declaration addresses both directions without coordinate bounds. The original conjecture remains correctly classified according to its state in the cited publication.",
+  "source_digest": "b491223b8975240cb7b9f1acfb2f041e557eb57a90fe425b994e5bb1693dd840",
+  "target_id": "proposition"
+}

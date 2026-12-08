@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The four parameters $t_1,s_1,t_2,s_2$ are arbitrary positive integers.",
+      "id": "positive-signature",
+      "lean_fragment": "∀ a b c d : ℕ, 0 < a → 0 < b → 0 < c → 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The creation sequence is $0^{t_1}1^{s_1}0^{t_2}1^{s_2}$.",
+      "id": "creation-graph",
+      "lean_fragment": "Adj u v := u ≠ v ∧ ((max u.1 v.1 : Fin 4) = 1 ∨ max u.1 v.1 = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D$ be the shortest-path distance matrix of a connected two-level threshold graph with signature $(t_1,s_1,t_2,s_2)$.",
+      "id": "distance-matrix",
+      "lean_fragment": "fun u v => ((schmidtTuraGraph a b c d).dist u v : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least two strictly positive eigenvalues, counted with multiplicity",
+      "id": "two-positive",
+      "lean_fragment": "∃ i j, i ≠ j ∧ 0 < (schmidtTuraDistanceHermitian a b c d).eigenvalues i ∧\n    0 < (schmidtTuraDistanceHermitian a b c d).eigenvalues j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(1,1,1,9),\\quad (1,1,2,4),\\quad (1,1,3,3),\\quad (1,2,1,7),\\quad (1,3,1,6),\\\\\n(1,5,1,5),\\quad (2,1,1,5),\\quad (3,1,1,3),\\quad (3,3,1,1),\\quad (4,2,1,1),\\\\\n(5,1,1,2),\\quad (5,1,5,1),\\quad (6,1,3,1),\\quad (7,1,2,1),\\quad (9,1,1,1).",
+      "id": "listed-signatures",
+      "lean_fragment": "  [(1, 1, 1, 9), (1, 1, 2, 4), (1, 1, 3, 3), (1, 2, 1, 7), (1, 3, 1, 6),\n   (1, 5, 1, 5), (2, 1, 1, 5), (3, 1, 1, 3), (3, 3, 1, 1), (4, 2, 1, 1),\n   (5, 1, 1, 2), (5, 1, 5, 1), (6, 1, 3, 1), (7, 1, 2, 1), (9, 1, 1, 1)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if the signature is coordinatewise greater than or equal to at least one of the following quadruples.",
+      "id": "biconditional",
+      "lean_fragment": "(schmidtTuraTwoPositive a b c d ↔\n      ∃ r ∈ schmidtTuraSignatures, schmidtTuraSignatureLE r (a, b, c, d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f561c85ef1d2eac441cd61c647a7ce585b563f8",
+  "reading": {
+    "en": {
+      "contribution": "The complete equivalence formalizes the original conjecture using the actual graph distance matrix and an explicit coordinatewise order. The antichain of fifteen generators also determines the minimal qualifying signatures of Problem 8.2 for h=2.",
+      "credit": "Dionatan R. Schmidt and Fernando C. Tura, The inertia of the distance matrix of threshold graphs, arXiv:2612.02794v1 (1 December 2026), §8, p. 19. Their work establishes sufficiency and reports the bounded search. TrureTuring, revision 6a8f937d37846efcc7c664305f7b5038f5239c57, theorem SchmidtTura.two_positive_iff_listed, proves the unrestricted equivalence.",
+      "motivation": "The positive inertia of a connected threshold graph is monotone under increasing signature entries. Conjecture 8.3 proposes a finite basis of fifteen signatures that decides whether the positive inertia is at least two at two levels.",
+      "statement": "Let $D$ be the shortest-path distance matrix of a connected two-level threshold graph with signature $(t_1,s_1,t_2,s_2)$. Prove that $D$ has at least two strictly positive eigenvalues, counted with multiplicity, if and only if the signature is coordinatewise greater than or equal to at least one of the following quadruples.\n\n$$\n\\begin{gathered}\n(1,1,1,9),\\quad (1,1,2,4),\\quad (1,1,3,3),\\quad (1,2,1,7),\\quad (1,3,1,6),\\\\\n(1,5,1,5),\\quad (2,1,1,5),\\quad (3,1,1,3),\\quad (3,3,1,1),\\quad (4,2,1,1),\\\\\n(5,1,1,2),\\quad (5,1,5,1),\\quad (6,1,3,1),\\quad (7,1,2,1),\\quad (9,1,1,1).\n\\end{gathered}\n$$\n\nThe quadruples are pairwise incomparable, so the criterion gives exactly the minimal signatures in the $h=2$ case of Problem 8.2.",
+      "title": "Schmidt–Tura Conjecture 8.3 on positive distance eigenvalues of two-level threshold graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标采用真实图距离矩阵及明确的逐坐标偏序，形式化完整的充要判据。15 个生成元两两不可比，因此同时确定问题 8.2 在 h=2 时的全部极小合格签名。",
+      "credit": "Dionatan R. Schmidt 与 Fernando C. Tura 在 arXiv:2612.02794v1（2026 年 12 月 1 日）第 8 节第 19 页提出猜想，确立充分性并报告有界搜索。TrureTuring 固定提交 6a8f937d37846efcc7c664305f7b5038f5239c57 中的 SchmidtTura.two_positive_iff_listed 证明无上界的完整等价关系。",
+      "motivation": "连通阈值图的正距离特征值个数随签名坐标的增大而单调不减。猜想 8.3 提出由 15 个签名决定两层阈值图是否至少有两个正距离特征值。",
+      "statement": "设 $D$ 为签名为 $(t_1,s_1,t_2,s_2)$ 的连通两层阈值图的最短路径距离矩阵。证明 $D$ 按重数计算至少有两个严格为正的特征值，当且仅当该签名逐坐标大于或等于下列至少一个四元组。\n\n$$\n\\begin{gathered}\n(1,1,1,9),\\quad (1,1,2,4),\\quad (1,1,3,3),\\quad (1,2,1,7),\\quad (1,3,1,6),\\\\\n(1,5,1,5),\\quad (2,1,1,5),\\quad (3,1,1,3),\\quad (3,3,1,1),\\quad (4,2,1,1),\\\\\n(5,1,1,2),\\quad (5,1,5,1),\\quad (6,1,3,1),\\quad (7,1,2,1),\\quad (9,1,1,1).\n\\end{gathered}\n$$\n\n这些四元组两两不可比，因此这一判据给出问题 8.2 在 $h=2$ 时的全部极小签名。",
+      "title": "关于两层阈值图正距离特征值的 Schmidt–Tura 猜想 8.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130024-3490-SchmidtTuraTwoLevelThresholdDistanceInertia",
+  "review_scope": {
+    "boundary_cases": "Run lengths of 1, equality at any listed signature, and arbitrarily large coordinates are included. Zero eigenvalues are excluded by strict positivity.",
+    "correspondence": {
+      "conclusion": "D has at least two strictly positive eigenvalues precisely when its signature dominates at least one of the fifteen listed generators.",
+      "correspondence": "The sigma vertex type represents every creation block. The max block index determines adjacency, matching the source construction. The final block ensures connectedness. The real symmetric distance matrix has one eigenvalue for each vertex index including multiplicities. Strict positivity at two distinct indices is the source inertia condition. The Lean list and coordinatewise relation give precisely the printed upward-closure criterion.",
+      "definitions": "Equation (1.1) fixes the positive run lengths. The graph is built by alternating isolated and dominating runs. D contains shortest-path distances and i₊ counts strictly positive eigenvalues with multiplicity.",
+      "hypotheses": "All four entries are arbitrary positive integers; the creation sequence has two levels and hence ends in a nonempty dominating block.",
+      "reviewer": "site-review-r57AE_sDC7d1JjJjPFZIyj9iWZ6K_edUfOnjQg6ZCLs",
+      "scope": "The entire two-level statement, with all positive sizes and no bound. The antichain yields the h=2 minimality answer to Problem 8.2.",
+      "source_statement": "arXiv:2612.02794v1, §8, printed and PDF p. 19, Conjecture 8.3 and the h=2 case of Problem 8.2."
+    },
+    "dependencies": "Fixed arXiv v1 paper, equation (1.1) and §8. Mathlib SimpleGraph.Metric and Analysis.Matrix.Spectrum. The formal result cites the fixed TrureTuring theorem.",
+    "domains": "Four arbitrary positive natural run lengths, finite simple connected threshold graph, real symmetric shortest-path distance matrix.",
+    "nonvacuity": "The smallest signature (1,1,1,1) gives a valid antiregular graph. Every listed signature gives a graph shown to qualify in the source.",
+    "preparer": "site-publication-4f561c85ef1d2eac441cd61c647a7ce585b563f8",
+    "reviewer": "site-review-r57AE_sDC7d1JjJjPFZIyj9iWZ6K_edUfOnjQg6ZCLs",
+    "source_sha256": "b491223b8975240cb7b9f1acfb2f041e557eb57a90fe425b994e5bb1693dd840",
+    "target_digest": "a141cc5960fc829e5f46ce899db10811d57bbc034f0449708e0bdf83245e4a56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dionatan R. Schmidt",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2612.02794v1, §8, p. 19, Conjecture 8.3 and the two-level case of Problem 8.2. The entries of the signature are in the order (t₁, s₁, t₂, s₂) of (1.1).",
+    "path": "README.md",
+    "prior_credit": "Dionatan R. Schmidt and Fernando C. Tura established the if direction using Algorithm 1 and entrywise monotonicity, and reported the search through 22 in every coordinate. TrureTuring proves the unrestricted biconditional in SchmidtTura.two_positive_iff_listed at 6a8f937d37846efcc7c664305f7b5038f5239c57. Pairwise incomparability of the fifteen signatures gives the minimality classification for two levels.",
+    "revision": "4f561c85ef1d2eac441cd61c647a7ce585b563f8",
+    "sha256": "b491223b8975240cb7b9f1acfb2f041e557eb57a90fe425b994e5bb1693dd840"
+  },
+  "source_digest": "b491223b8975240cb7b9f1acfb2f041e557eb57a90fe425b994e5bb1693dd840",
+  "sources": {
+    "README.md": {
+      "sha256": "b491223b8975240cb7b9f1acfb2f041e557eb57a90fe425b994e5bb1693dd840"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\n/-- The four vertex blocks in creation order, of sizes `a, b, c, d`. -/\nabbrev schmidtTuraVertex (a b c d : ℕ) := Σ i : Fin 4, Fin (![a, b, c, d] i)\n\n/-- In the creation sequence `0^a 1^b 0^c 1^d`, a pair of distinct vertices is\nadjacent when the later vertex belongs to either dominating block. -/\ndef schmidtTuraGraph (a b c d : ℕ) : SimpleGraph (schmidtTuraVertex a b c d) where\n  Adj u v := u ≠ v ∧ ((max u.1 v.1 : Fin 4) = 1 ∨ max u.1 v.1 = 3)\n  symm := ⟨fun {u v} h => ⟨Ne.symm h.1, by simpa only [max_comm] using h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- The real matrix of shortest-path distances. A positive `d` makes the graph connected. -/\nnoncomputable def schmidtTuraDistanceMatrix (a b c d : ℕ) :\n    Matrix (schmidtTuraVertex a b c d) (schmidtTuraVertex a b c d) ℝ :=\n  fun u v => ((schmidtTuraGraph a b c d).dist u v : ℝ)\n\ntheorem schmidtTuraDistanceHermitian (a b c d : ℕ) :\n    (schmidtTuraDistanceMatrix a b c d).IsHermitian := by\n  ext i j\n  simp [schmidtTuraDistanceMatrix, Matrix.conjTranspose_apply, SimpleGraph.dist_comm]\n\n/-- Two indices carry strictly positive eigenvalues. Indices count multiplicity. -/\ndef schmidtTuraTwoPositive (a b c d : ℕ) : Prop :=\n  ∃ i j, i ≠ j ∧ 0 < (schmidtTuraDistanceHermitian a b c d).eigenvalues i ∧\n    0 < (schmidtTuraDistanceHermitian a b c d).eigenvalues j\n\n/-- The signatures listed in Conjecture 8.3, in the order `(t₁, s₁, t₂, s₂)`. -/\ndef schmidtTuraSignatures : List (ℕ × ℕ × ℕ × ℕ) :=\n  [(1, 1, 1, 9), (1, 1, 2, 4), (1, 1, 3, 3), (1, 2, 1, 7), (1, 3, 1, 6),\n   (1, 5, 1, 5), (2, 1, 1, 5), (3, 1, 1, 3), (3, 3, 1, 1), (4, 2, 1, 1),\n   (5, 1, 1, 2), (5, 1, 5, 1), (6, 1, 3, 1), (7, 1, 2, 1), (9, 1, 1, 1)]\n\n/-- Coordinatewise comparison with the smaller signature on the left. -/\ndef schmidtTuraSignatureLE (r s : ℕ × ℕ × ℕ × ℕ) : Prop :=\n  r.1 ≤ s.1 ∧ r.2.1 ≤ s.2.1 ∧ r.2.2.1 ≤ s.2.2.1 ∧ r.2.2.2 ≤ s.2.2.2\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b c d : ℕ, 0 < a → 0 < b → 0 < c → 0 < d →\n    (schmidtTuraTwoPositive a b c d ↔\n      ∃ r ∈ schmidtTuraSignatures, schmidtTuraSignatureLE r (a, b, c, d))\n",
+    "state": "preparing",
+    "target_digest": "a141cc5960fc829e5f46ce899db10811d57bbc034f0449708e0bdf83245e4a56"
+  },
+  "target_id": "proposition"
+}
